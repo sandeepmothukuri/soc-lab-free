@@ -23,13 +23,15 @@ declare -A LABELS=(
 )
 
 # List existing networks
-EXISTING=$(VBoxManage list hostonlyifs | grep -oP '(?<=Name:)\s+\S+' | tr -d ' ')
+# A successful empty list is normal on a new host.
+adapters=$(VBoxManage list hostonlyifs)
+EXISTING=$(awk '$1 == "Name:" {print $2}' <<< "$adapters")
 
 for iface in vboxnet0 vboxnet1 vboxnet2; do
     ip="${NETS[$iface]}"
     label="${LABELS[$iface]}"
 
-    if echo "$EXISTING" | grep -q "^${iface}$"; then
+    if grep -Fxq "$iface" <<< "$EXISTING"; then
         warn "Interface $iface already exists — reconfiguring..."
     else
         info "Creating $iface ($label)..."
