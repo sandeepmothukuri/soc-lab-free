@@ -315,7 +315,7 @@ def main():
 
     if not wazuh.authenticate():
         log.error("Cannot authenticate to Wazuh API. Check credentials.")
-        sys.exit(1)
+        raise SystemExit(1)
 
     engine = CorrelationEngine(wazuh)
     log.info("Alert Correlator started — watching for compound attack scenarios...")
