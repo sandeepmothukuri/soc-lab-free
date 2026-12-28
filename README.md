@@ -53,7 +53,7 @@ The repository contains installation scripts, configuration files, detection rul
 ```bash
 git clone https://github.com/sandeepmothukuri/soc-lab-free.git
 cd soc-lab-free
-chmod +x scripts/setup-host.sh
+chmod +x scripts/setup-host.sh scripts/network-setup.sh scripts/health-check.sh
 sudo ./scripts/setup-host.sh
 ./scripts/network-setup.sh
 ./scripts/health-check.sh
